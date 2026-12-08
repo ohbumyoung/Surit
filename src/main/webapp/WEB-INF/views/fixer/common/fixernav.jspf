@@ -1,0 +1,23 @@
+<%--
+	기사 기능 4개를 오가는 메뉴.
+
+	공통 헤더(/WEB-INF/views/common/header.jsp)는 고객 기준이라
+	기사용 메뉴가 없다. 헤더를 고치면 팀원 화면까지 같이 바뀌므로
+	기사 페이지 안에만 이 줄을 둔다.
+
+	현재 페이지는 각 JSP 에서 navActive 값을 정해서 보낸다.
+	예) <c:set var="navActive" value="requests"/>
+--%>
+
+<%--
+	<%@ page pageEncoding="UTF-8" %>
+	<nav class="side-nav" style="display:flex;gap:8px;margin-bottom:26px">
+		<a href="/fixer/requests" class="${navActive eq 'requests' ? 'is-active' : ''}">
+			<svg class="ico"><use href="#i-search"/></svg>내 주변 새 접수</a>
+		<a href="/fixer/estimates" class="${navActive eq 'estimates' ? 'is-active' : ''}">
+			<svg class="ico"><use href="#i-doc"/></svg>내 견적</a>
+	</nav>
+
+	위에 작성해둬서 그냥 지웠습니다.
+--%>
+

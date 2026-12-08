@@ -1,0 +1,29 @@
+# Oracle DB 연결
+spring.datasource.url=jdbc:oracle:thin:@<호스트>:<포트>:<SID>
+spring.datasource.username=<계정>
+spring.datasource.password=<비밀번호>
+spring.datasource.driver-class-name=oracle.jdbc.OracleDriver
+
+# MyBatis 설정
+mybatis.mapper-locations=classpath:/mappers/**/*.xml
+mybatis.type-aliases-package=com.surit.admin.model.dto
+surit.chat.crypto.key=<Base64 32바이트 키>
+# 사진 업로드
+file.upload-dir.photo=uploads/photos
+file.web-prefix.photo=/uploads/photos
+
+# 사업자등록증 업로드
+file.upload-dir.license=uploads/licenses
+file.web-prefix.license=/uploads/licenses
+
+
+
+spring.mvc.view.prefix=/WEB-INF/views/
+spring.mvc.view.suffix=.jsp
+mybatis.configuration.log-impl=org.apache.ibatis.logging.stdout.StdOutImpl
+
+server.port=8800
+mybatis.configuration.map-underscore-to-camel-case=true
+mybatis.configuration.jdbc-type-for-null=NULL
+spring.servlet.multipart.max-file-size=10MB
+spring.servlet.multipart.max-request-size=50MB
