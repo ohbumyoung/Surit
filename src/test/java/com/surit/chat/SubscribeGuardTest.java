@@ -30,12 +30,26 @@ class SubscribeGuardTest {
 		return MessageBuilder.createMessage(new byte[0], acc.getMessageHeaders());
 	}
 
+	private Message<byte[]> send(String dest) {
+		StompHeaderAccessor acc = StompHeaderAccessor.create(StompCommand.SEND);
+		acc.setDestination(dest);
+		return MessageBuilder.createMessage(new byte[0], acc.getMessageHeaders());
+	}
+
 	private ChannelInterceptor guard(ChatService svc) {
 		ChannelRegistration reg = mock(ChannelRegistration.class);
 		new WebSocketConfig(svc).configureClientInboundChannel(reg);
 		ArgumentCaptor<ChannelInterceptor> cap = ArgumentCaptor.forClass(ChannelInterceptor.class);
 		verify(reg).interceptors(cap.capture());
 		return cap.getValue();
+	}
+
+	@Test
+	void 구독_경로로_직접_보낼_수_없다() {
+		ChannelInterceptor g = guard(mock(ChatService.class));
+
+		assertNotNull(g.preSend(send("/pub/chat/1"), null));
+		assertThrows(IllegalArgumentException.class, () -> g.preSend(send("/sub/chat/room/1"), null));
 	}
 
 	@Test

@@ -28,17 +28,24 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
 	private final ChatService chatService;
 
-	/** 구독(SUBSCRIBE) 때도 보낼 때와 똑같이 방 참여자인지 확인한다. 아니면 연결이 끊긴다. */
+	/** 전송은 /pub 로만, 구독은 방 참여자만 허용한다. 아니면 연결이 끊긴다. */
 	@Override
 	public void configureClientInboundChannel(ChannelRegistration registration) {
 		registration.interceptors(new ChannelInterceptor() {
 			@Override
 			public Message<?> preSend(Message<?> message, MessageChannel channel) {
 				StompHeaderAccessor acc = MessageHeaderAccessor.getAccessor(message, StompHeaderAccessor.class);
-				if (acc == null || !StompCommand.SUBSCRIBE.equals(acc.getCommand())) {
+				if (acc == null) {
 					return message;
 				}
 				String dest = acc.getDestination();
+				// SimpleBroker 는 /sub 로 직접 보낸 것도 뿌리므로, 컨트롤러를 건너뛰는 위조 전송을 여기서 막는다.
+				if (StompCommand.SEND.equals(acc.getCommand()) && (dest == null || !dest.startsWith("/pub/"))) {
+					throw new IllegalArgumentException("전송할 수 없습니다.");
+				}
+				if (!StompCommand.SUBSCRIBE.equals(acc.getCommand())) {
+					return message;
+				}
 				Map<String, Object> attrs = acc.getSessionAttributes();
 				Object me = attrs == null ? null : attrs.get(ChatController.CHAT_USER_NO);
 				if (dest == null || !dest.startsWith(ROOM_PREFIX) || !(me instanceof Number)) {
